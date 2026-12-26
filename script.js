@@ -167,9 +167,9 @@ const cars = [
         1400000,
         "A landmark hybrid V12 hypercar with Formula One-inspired technology.",
         {
-          Black: localImg("BlackLaFerrari.jpg"),
-          White: localImg("WhiteLaFerrari.jpg"),
-          Carbon: localImg("CarbonLaFerrari.jpg"),
+          Black: localImg("BlackLaferrari.jpg"),
+          White: localImg("WhiteLaferrari.jpg"),
+          Carbon: localImg("CarbonLaferrari.jpg"),
         },
       ),
       model(
