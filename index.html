@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f3ef" />
+    <meta
+      name="description"
+      content="Find your next favorite drive at Car Shop. Explore a handpicked collection of modern cars."
+    />
+    <title>Car Shop — Find your next drive</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <section
+        class="screen auth-screen"
+        id="auth-screen"
+        aria-labelledby="auth-heading"
+      >
+        <div class="auth-layout">
+          <div class="auth-visual">
+            <a class="brand brand-light" href="#" aria-label="Car Shop home">
+              <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 40 32" fill="none">
+                  <path
+                    d="M4 21.5h32l-3-8a5 5 0 0 0-4.7-3.3H13.7A5 5 0 0 0 9 13.5l-5 8Z"
+                  />
+                  <path
+                    d="M4 21.5v4a2 2 0 0 0 2 2h3m27-6v4a2 2 0 0 1-2 2h-3M8 21.5h24"
+                  />
+                  <circle cx="12" cy="22.5" r="2.5" />
+                  <circle cx="28" cy="22.5" r="2.5" />
+                </svg>
+              </span>
+              Car Shop
+            </a>
+            <div class="visual-copy">
+              <span class="eyebrow eyebrow-light"
+                ><span class="status-dot"></span> YOUR NEXT CHAPTER STARTS
+                HERE</span
+              >
+              <h1>Find your<br />kind of <span>drive.</span></h1>
+              <p>
+                Thoughtfully selected cars. A refreshingly simple way to find
+                yours.
+              </p>
+              <div class="visual-note">
+                <span class="note-line"></span>
+                A better drive is just around the corner.
+              </div>
+            </div>
+            <div
+              class="visual-car"
+              role="img"
+              aria-label="Modern dark sports car on a mountain road"
+            ></div>
+            <span class="visual-index" aria-hidden="true">01 — 04</span>
+          </div>
+
+          <div class="auth-content">
+            <div class="auth-card-wrap">
+              <form class="auth-card" id="login-form" novalidate>
+                <span class="eyebrow">WELCOME TO CAR SHOP</span>
+                <h2 id="auth-heading">Good to have<br />you back.</h2>
+                <p class="form-intro">
+                  Enter your email or phone number to get started.
+                </p>
+                <label for="login-identifier">Email or phone number</label>
+                <div class="input-wrap">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="8" r="3.3" />
+                    <path d="M5.5 20a6.5 6.5 0 0 1 13 0" />
+                  </svg>
+                  <input
+                    id="login-identifier"
+                    name="identifier"
+                    type="text"
+                    autocomplete="username"
+                    placeholder="you@example.com"
+                    aria-describedby="login-error"
+                    required
+                  />
+                </div>
+                <p class="field-error" id="login-error" aria-live="polite"></p>
+                <button class="button button-primary button-full" type="submit">
+                  Login <span aria-hidden="true">→</span>
+                </button>
+                <div class="divider"><span>NEW AROUND HERE?</span></div>
+                <button
+                  class="button button-secondary button-full"
+                  id="show-signup"
+                  type="button"
+                >
+                  Create New Account
+                </button>
+                <p class="demo-note">
+                  <span aria-hidden="true">✳</span> This demo doesn't store
+                  account details.
+                </p>
+              </form>
+
+              <form class="auth-card is-hidden" id="password-form" novalidate>
+                <button
+                  class="back-link"
+                  id="back-to-login"
+                  type="button"
+                  aria-label="Back to change email or phone"
+                >
+                  <span aria-hidden="true">←</span> Back
+                </button>
+                <span class="eyebrow">ONE MORE STEP</span>
+                <h2 id="password-heading">Welcome<br />back.</h2>
+                <p class="form-intro">
+                  Signing in as <strong id="identifier-display"></strong>
+                </p>
+                <label for="login-password">Password</label>
+                <div class="input-wrap">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                    <rect x="5" y="10" width="14" height="11" rx="2" />
+                    <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" />
+                  </svg>
+                  <input
+                    id="login-password"
+                    name="password"
+                    type="password"
+                    autocomplete="current-password"
+                    placeholder="Enter your password"
+                    aria-describedby="password-error"
+                    required
+                  />
+                </div>
+                <p
+                  class="field-error"
+                  id="password-error"
+                  aria-live="polite"
+                ></p>
+                <div class="forgot-row">
+                  <button class="text-button" id="show-reset" type="button">
+                    Forgot password?
+                  </button>
+                </div>
+                <button class="button button-primary button-full" type="submit">
+                  Sign In <span aria-hidden="true">→</span>
+                </button>
+                <p class="demo-note">
+                  <span aria-hidden="true">✳</span> Demo mode: any password will
+                  work.
+                </p>
+              </form>
+
+              <form class="auth-card is-hidden" id="signup-form" novalidate>
+                <button
+                  class="back-link"
+                  id="back-to-login-from-signup"
+                  type="button"
+                >
+                  <span aria-hidden="true">←</span> Back to sign in
+                </button>
+                <span class="eyebrow">A GOOD PLACE TO START</span>
+                <h2 id="signup-heading">Let’s get<br />you moving.</h2>
+                <p class="form-intro">
+                  Create an account and find a car that feels like you.
+                </p>
+                <label for="signup-name">Full name</label>
+                <input
+                  id="signup-name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="Alex Morgan"
+                  required
+                />
+                <label for="signup-identifier">Email or phone number</label>
+                <input
+                  id="signup-identifier"
+                  name="identifier"
+                  type="text"
+                  autocomplete="username"
+                  placeholder="you@example.com"
+                  aria-describedby="signup-error"
+                  required
+                />
+                <p class="field-error" id="signup-error" aria-live="polite"></p>
+                <label for="signup-password">Create a password</label>
+                <input
+                  id="signup-password"
+                  name="password"
+                  type="password"
+                  autocomplete="new-password"
+                  placeholder="At least 8 characters"
+                  required
+                  minlength="8"
+                />
+                <button
+                  class="button button-primary button-full signup-submit"
+                  type="submit"
+                >
+                  Create Account <span aria-hidden="true">→</span>
+                </button>
+                <p class="demo-note">
+                  <span aria-hidden="true">✳</span> Account creation is
+                  simulated for this demo.
+                </p>
+              </form>
+            </div>
+            <footer class="auth-footer">
+              <span>© 2026 Car Shop</span><span>MADE FOR THE ROAD AHEAD</span>
+            </footer>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="screen shop-screen is-hidden"
+        id="shop-screen"
+        aria-label="Car Shop storefront"
+      >
+        <header class="shop-header">
+          <a class="brand" href="#" aria-label="Car Shop">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 40 32" fill="none">
+                <path
+                  d="M4 21.5h32l-3-8a5 5 0 0 0-4.7-3.3H13.7A5 5 0 0 0 9 13.5l-5 8Z"
+                />
+                <path
+                  d="M4 21.5v4a2 2 0 0 0 2 2h3m27-6v4a2 2 0 0 1-2 2h-3M8 21.5h24"
+                />
+                <circle cx="12" cy="22.5" r="2.5" />
+                <circle cx="28" cy="22.5" r="2.5" />
+              </svg>
+            </span>
+            Car Shop<span class="brand-period">.</span>
+          </a>
+          <nav class="header-right" aria-label="Account">
+            <span class="greeting"
+              >Good to see you, <strong id="user-greeting">Driver</strong></span
+            >
+            <span class="avatar" id="user-avatar" aria-hidden="true">D</span>
+            <button
+              class="settings-button"
+              id="settings-button"
+              type="button"
+              aria-controls="settings-drawer"
+              aria-expanded="false"
+            >
+              Settings
+            </button>
+            <button class="logout-button" id="logout-button" type="button">
+              Log out <span aria-hidden="true">↗</span>
+            </button>
+          </nav>
+        </header>
+
+        <div class="settings-backdrop" id="settings-backdrop"></div>
+        <aside
+          class="settings-drawer"
+          id="settings-drawer"
+          aria-labelledby="settings-title"
+          aria-hidden="true"
+          inert
+        >
+          <div class="settings-drawer-heading">
+            <div>
+              <span class="eyebrow">MAKE YOURSELF AT HOME</span>
+              <h2 id="settings-title">Settings</h2>
+            </div>
+            <button
+              class="drawer-close"
+              id="close-settings"
+              type="button"
+              aria-label="Close settings"
+            >
+              ×
+            </button>
+          </div>
+          <fieldset class="theme-options">
+            <legend>Screen theme</legend>
+            <label class="theme-option">
+              <input type="radio" name="theme" value="light" checked />
+              <span
+                class="theme-preview theme-preview-light"
+                aria-hidden="true"
+              ></span>
+              <span
+                ><strong>White screen</strong><small>Light mode</small></span
+              >
+            </label>
+            <label class="theme-option">
+              <input type="radio" name="theme" value="dark" />
+              <span
+                class="theme-preview theme-preview-dark"
+                aria-hidden="true"
+              ></span>
+              <span><strong>Black screen</strong><small>Dark mode</small></span>
+            </label>
+          </fieldset>
+          <button
+            class="button button-primary button-full settings-apply"
+            id="apply-settings"
+            type="button"
+          >
+            Apply
+          </button>
+        </aside>
+
+        <div class="shop-content">
+          <section class="shop-hero" aria-labelledby="shop-title">
+            <div class="shop-hero-copy">
+              <span class="eyebrow eyebrow-light"
+                ><span class="status-dot"></span> YOUR NEXT DRIVE IS
+                WAITING</span
+              >
+              <h1 id="shop-title">
+                Made for<br />the way <span>you move.</span>
+              </h1>
+              <p>A few very good reasons to take the long way home.</p>
+              <a class="hero-link" href="#inventory"
+                >Explore the collection <span aria-hidden="true">↓</span></a
+              >
+            </div>
+            <div
+              class="shop-hero-image"
+              role="img"
+              aria-label="A beautiful car on an open road"
+            ></div>
+            <div class="hero-caption">
+              <span>THE OPEN ROAD, ON YOUR TERMS</span
+              ><span>EST. FOR WHAT’S NEXT</span>
+            </div>
+          </section>
+
+          <section
+            class="inventory-section"
+            id="inventory"
+            aria-labelledby="inventory-heading"
+          >
+            <div class="inventory-heading">
+              <div>
+                <span class="eyebrow">A COLLECTION WORTH THE LOOK</span>
+                <h2 id="inventory-heading">
+                  Find your <span>perfect fit.</span>
+                </h2>
+                <p class="inventory-note">
+                  Performance figures and prices are illustrative estimates in
+                  USD.
+                </p>
+              </div>
+              <span class="inventory-count"
+                ><span class="count-dot"></span> 04 CARS, HANDPICKED</span
+              >
+            </div>
+            <div class="car-grid" id="car-grid" aria-live="polite"></div>
+          </section>
+
+          <footer class="shop-footer">
+            <a class="brand footer-brand" href="#" aria-label="Car Shop">
+              <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 40 32" fill="none">
+                  <path
+                    d="M4 21.5h32l-3-8a5 5 0 0 0-4.7-3.3H13.7A5 5 0 0 0 9 13.5l-5 8Z"
+                  />
+                  <path
+                    d="M4 21.5v4a2 2 0 0 0 2 2h3m27-6v4a2 2 0 0 1-2 2h-3M8 21.5h24"
+                  />
+                  <circle cx="12" cy="22.5" r="2.5" />
+                  <circle cx="28" cy="22.5" r="2.5" />
+                </svg>
+              </span>
+              Car Shop<span class="brand-period">.</span>
+            </a>
+            <span>Take the long way home.</span>
+            <span>© 2026 CAR SHOP · DEMO EXPERIENCE</span>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="modal" id="reset-modal" aria-labelledby="reset-title">
+      <form class="modal-card reset-card" id="reset-form">
+        <button
+          class="modal-close"
+          type="button"
+          data-close-dialog="reset-modal"
+          aria-label="Close"
+        >
+          ×
+        </button>
+        <span class="eyebrow">ACCOUNT HELP</span>
+        <h2 id="reset-title">A fresh start.</h2>
+        <p class="modal-description">
+          Enter your email or phone and we’ll help you find your way back in.
+        </p>
+        <label for="reset-identifier">Email or phone number</label>
+        <input
+          id="reset-identifier"
+          type="text"
+          autocomplete="username"
+          required
+        />
+        <p class="reset-message" id="reset-message" aria-live="polite"></p>
+        <button class="button button-primary button-full" type="submit">
+          Send reset instructions
+        </button>
+        <p class="demo-note">
+          <span aria-hidden="true">✳</span> Password resets are simulated for
+          this demo.
+        </p>
+      </form>
+    </dialog>
+
+    <dialog
+      class="modal payment-modal"
+      id="payment-modal"
+      aria-labelledby="payment-title"
+    >
+      <form class="payment-layout" id="payment-form" novalidate>
+        <aside class="order-panel">
+          <button
+            class="modal-close order-close"
+            type="button"
+            data-close-dialog="payment-modal"
+            aria-label="Close"
+          >
+            ×
+          </button>
+          <span class="eyebrow eyebrow-light">YOUR NEXT ADVENTURE</span>
+          <h2 id="payment-title">Almost<br />yours.</h2>
+          <div
+            class="order-image"
+            id="order-image"
+            role="img"
+            aria-label="Selected car"
+          ></div>
+          <div class="order-car-info">
+            <span class="eyebrow eyebrow-light">YOUR SELECTION</span>
+            <h3 id="order-name">—</h3>
+            <p id="order-description">—</p>
+            <div class="order-specs">
+              <span
+                ><small>MODEL</small><strong id="order-model">—</strong></span
+              >
+              <span
+                ><small>COLOR</small><strong id="order-color">—</strong></span
+              >
+            </div>
+          </div>
+          <div class="order-total">
+            <span>YOUR TOTAL</span><strong id="order-total">$0</strong>
+          </div>
+        </aside>
+        <div class="payment-panel" id="payment-panel">
+          <div class="payment-heading">
+            <span class="eyebrow">SECURE CHECKOUT</span>
+            <h2>Make it official.</h2>
+            <p>A few details and the open road is yours.</p>
+          </div>
+          <label for="card-name">Name on card</label>
+          <input
+            id="card-name"
+            name="cardName"
+            autocomplete="cc-name"
+            placeholder="Alex Morgan"
+            required
+          />
+          <label for="card-number">Card number</label>
+          <input
+            id="card-number"
+            name="cardNumber"
+            inputmode="numeric"
+            autocomplete="cc-number"
+            placeholder="0000 0000 0000 0000"
+            maxlength="23"
+            aria-describedby="card-number-error"
+            required
+          />
+          <p class="field-error" id="card-number-error" aria-live="polite"></p>
+          <div class="card-fields">
+            <div>
+              <label for="card-expiry">Expiration date</label>
+              <input
+                id="card-expiry"
+                name="cardExpiry"
+                inputmode="numeric"
+                autocomplete="cc-exp"
+                placeholder="MM/YY"
+                maxlength="5"
+                aria-describedby="card-expiry-error"
+                required
+              />
+              <p
+                class="field-error"
+                id="card-expiry-error"
+                aria-live="polite"
+              ></p>
+            </div>
+            <div>
+              <label for="card-cvv">Security code</label>
+              <input
+                id="card-cvv"
+                name="cardCvv"
+                inputmode="numeric"
+                autocomplete="cc-csc"
+                placeholder="CVV"
+                maxlength="4"
+                pattern="[0-9]{3,4}"
+                aria-describedby="card-cvv-error"
+                required
+              />
+              <p class="field-error" id="card-cvv-error" aria-live="polite"></p>
+            </div>
+          </div>
+          <p class="payment-disclaimer">
+            Demo checkout only. No payment is processed and card details are
+            never stored.
+          </p>
+          <div class="payment-actions">
+            <button class="button button-primary" type="submit">
+              Pay Now <span aria-hidden="true">→</span>
+            </button>
+            <button
+              class="button button-secondary"
+              id="cancel-payment"
+              type="button"
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+        <section
+          class="receipt-panel is-hidden"
+          id="receipt-panel"
+          aria-live="polite"
+        >
+          <span class="receipt-check" aria-hidden="true">✓</span>
+          <span class="eyebrow">ORDER CONFIRMED</span>
+          <h2>Let the good<br />miles begin.</h2>
+          <p>
+            Your demo order is all set. We can already picture you behind the
+            wheel.
+          </p>
+          <div class="receipt-details">
+            <span
+              >ORDER REFERENCE <strong id="receipt-reference">—</strong></span
+            >
+            <span>VEHICLE <strong id="receipt-vehicle">—</strong></span>
+            <span
+              >CONFIGURATION <strong id="receipt-configuration">—</strong></span
+            >
+            <span>DEMO TOTAL <strong id="receipt-total">—</strong></span>
+          </div>
+          <button
+            class="button button-primary button-full"
+            id="finish-order"
+            type="button"
+          >
+            Back to the collection <span aria-hidden="true">→</span>
+          </button>
+          <p class="payment-disclaimer">
+            Demo confirmation only. Nothing was charged.
+          </p>
+        </section>
+      </form>
+    </dialog>
+  </body>
+</html>
